@@ -1,0 +1,19 @@
+name: Windows checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node dashboard.test.js
+      - shell: powershell
+        run: |
+          .\Test-Audit.ps1
+          .\Windows-Patch-Auditor.ps1 -OutputDirectory reports
+          $file = Get-ChildItem reports -Recurse -Filter Inventory.csv | Select-Object -First 1
+          $row = Import-Csv $file.FullName
+          if ($row.Check -ne 'Inventory' -or !$row.OS) { throw "Local inventory failed. $($row.Error)" }

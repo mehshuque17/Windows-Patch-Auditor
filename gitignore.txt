@@ -1,0 +1,6 @@
+reports/
+servers.txt
+*.csv
+*.log
+*.pfx
+*.key

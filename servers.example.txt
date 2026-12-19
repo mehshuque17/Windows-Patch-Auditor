@@ -1,0 +1,4 @@
+# One Windows host per line
+localhost
+# app01.example.test
+# 192.0.2.10
