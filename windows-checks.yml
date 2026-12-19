@@ -1,4 +1,4 @@
-name: Windows checks
+name: .github/workflows/test.yml.
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
